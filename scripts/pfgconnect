@@ -1,0 +1,2 @@
+#!/bin/bash
+xfreerdp -grab-keyboard /v:localhost:33890 /u:d943769 /p:PFG.Lequ671308q0 /size:100% /d: /dynamic-resolution /gfx-h264:avc444 +gfx-progressive &

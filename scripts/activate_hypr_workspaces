@@ -1,0 +1,5 @@
+ hyprctl dispatch movetoworkspace 2 
+ hyprctl dispatch movetoworkspace 3 
+ hyprctl dispatch movetoworkspace 4 
+ hyprctl dispatch movetoworkspace 5 
+ hyprctl dispatch movetoworkspace 1  

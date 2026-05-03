@@ -1,0 +1,5 @@
+tp_id=`xinput | grep Touchpad | awk '{printf "%s", $6}' | awk '{sub(/id=/,"")}; 1'`
+
+tp_prop=`xinput --list-props $tp_id | grep "Natural Scrolling Enabled (" | awk '{printf "%s",$5}' | awk '{gsub(/[^0-9]+/," ");n=split($0,a);for (i=1;i<=n;i++) print a[i]}'`
+
+xinput --set-prop $tp_id $tp_prop 1

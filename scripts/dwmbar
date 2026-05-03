@@ -1,0 +1,43 @@
+#! /bin/bash
+
+#dwm status bar script
+
+dte(){
+  dte="$(date +"%A, %B %d - %H:%M")"
+  echo -e "$dte"
+}
+
+bttry(){
+  bttry=`upower -i /org/freedesktop/UPower/devices/battery_BAT0 | grep percentage  | awk '/percentage/ {printf "⚡ %d%s\n", $2,"%"}'`
+  echo -e "$bttry"
+}
+
+
+mem(){
+  mem=`free | awk '/Mem/ {printf "%d MiB/%d MiB\n", $3 / 1024.0, $2 / 1024.0}'`
+  echo -e "$mem"
+}
+
+kblay(){
+  kblayouts=$(xset -q | grep LED | awk '{ print $10 }')
+
+  case "$kblayouts" in
+
+  "00000000"|"00000001") kblay="us" ;;
+
+  "00001000"|"00001001") kblay="es" ;;
+
+  *) kblay="??" ;;
+
+  esac
+
+echo -e "$kblay"
+}
+
+
+
+while true; do
+  xsetroot -name " $(mem) | [$(kblay)] $(dte) | $(bttry) "
+  sleep 10s
+done 
+

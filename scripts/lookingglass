@@ -1,0 +1,5 @@
+#!/bin/bash
+
+#sudo chmod a+rw /dev/shm/looking-glass &
+looking-glass-client & disown &
+exit
